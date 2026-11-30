@@ -1,37 +1,6 @@
 <?php
-session_start();
-
-//notif
-        if (isset($_GET['info'])) {
-          if ($_GET['info'] == "gagal") { ?>
-            <div class="alert alert-warning alert-dismissible">
-              <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-              <h5><i class="icon fas fa-exclamation-triangle"></i> Mohon Maaf</h5>
-              Login gagal! Username atau password salah.
-            </div>
-        <?php 
-          } else if ($_GET['info'] == "logout") { ?>
-            <div class="alert alert-success alert-dismissible">
-              <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-              <h5><i class="icon fas fa-check"></i> Terimakasih</h5>
-              Anda telah berhasil logout.
-            </div>
-        <?php 
-          } else if ($_GET['info'] == "login") { ?>
-            <div class="alert alert-info alert-dismissible">
-              <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-              <h5><i class="icon fas fa-info"></i> Mohon Maaf</h5>
-              Anda harus login terlebih dahulu.
-            </div>
-        <?php 
-          }
-        }
-
-          // Redirect ke login jika belum login
-          if (!isset($_SESSION['nama']) || !isset($_SESSION['admin'])) {
-            header("Location: login.php");
-            exit();
-          }
+require_once '../../config/helpers.php';
+requireLogin();
           include_once '../../config/koneksi.php';
           $itemsPerPage = isset($_GET['itemsPerPage']) ? (int)$_GET['itemsPerPage'] : 5;
           $page = isset($_GET['page']) ? (int)$_GET['page'] : 1;
@@ -186,7 +155,7 @@ session_start();
                           <a href="actions/printsm.php?id_surat=<?= $data['id_surat'] ?>" target="_blank" class="btn btn-sm btn-primary">
                             <i class="fas fa-print"></i> Print
                           </a>
-                       <a href="disposisi.php?id_surat=<?= $data['id_surat'] ?>">
+                       <a href="../disposisi/disposisi.php?id_surat=<?= $data['id_surat'] ?>">
                         <button class="btn btn-success btn-sm">
                           <i class="fas fa-random"></i> Disp
                         </button>
@@ -475,30 +444,7 @@ include '../../layouts/footer.php';
     window.location.href = url.toString();
   });
 
-  // Search suggestion (autocomplete)
-  $('#search').on('input', function() {
-    var query = $(this).val();
-    if(query.length >= 2) {
-      $.ajax({
-        url: 'autocomplete_klasifikasi.php',
-        method: 'GET',
-        data: {q: query},
-        success: function(data) {
-          $('#search-suggestions').html(data).show();
-        }
-      });
-    } else {
-      $('#search-suggestions').hide();
-    }
-  });
-
-  // Klik suggestion untuk isi input dan submit form
-  $(document).on('click', '.search-suggestion-item', function() {
-    var val = $(this).text();
-    $('#search').val(val);
-    $('#search-suggestions').hide();
-    $('form').submit();
-  });
+  // Autocomplete dinonaktifkan (endpoint autocomplete_klasifikasi.php belum tersedia)
 </script>
 
 

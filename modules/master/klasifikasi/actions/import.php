@@ -1,18 +1,14 @@
 <?php
-session_start();
+require_once '../../../../config/helpers.php';
+requireLogin();
 include_once '../../../../config/koneksi.php';
 
-require '../vendor/autoload.php'; // Pastikan path ini benar
+require '../../../../vendor/autoload.php';
 
 use PhpOffice\PhpSpreadsheet\IOFactory;
 
-if (!isset($_SESSION['admin'])) {
-    header("Location: ../login.php");
-    exit();
-}
-
 if ($_SESSION['admin'] != 1 && $_SESSION['admin'] != 2) {
-    echo "<script>alert('Anda tidak memiliki akses!'); window.location.href='../logout.php';</script>";
+    echo "<script>alert('Anda tidak memiliki akses!'); window.location.href='" . BASE_URL . "modules/auth/logout.php';</script>";
     exit();
 }
 

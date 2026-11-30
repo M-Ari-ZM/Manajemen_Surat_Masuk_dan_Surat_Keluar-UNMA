@@ -1,5 +1,6 @@
 <?php
-session_start();
+require_once '../../config/helpers.php';
+requireLogin();
 include_once '../../config/koneksi.php'; 
 include '../../layouts/header.php';
 include '../../layouts/navbar.php';
@@ -7,11 +8,7 @@ include '../../layouts/sidebar.php';
 
 // indoDate() telah dimuat secara terpusat dari config/helpers.php
 
-if(empty($_SESSION['admin'])){
-    $_SESSION['err'] = '<center>Anda harus login terlebih dahulu!</center>';
-    header("Location: login.php");
-    exit();
-}
+
 
 if(!isset($_GET['id_surat'])){
     echo "ID Surat tidak ditemukan.";
@@ -101,7 +98,7 @@ $row = mysqli_fetch_assoc($query);
                           <p>File lampiran surat Keluar ini bertipe <strong>document</strong>, silakan klik link di bawah ini untuk melihat file lampiran tersebut.</p>
                           <a href="<?= $file_path ?>" target="_blank"><?= htmlspecialchars($file) ?></a>
                       </div>
-                      <img src="./assets/img/word.png" alt="Word Icon" class="file-icon ms-3" style="max-width: 100px;" />
+                      <img src="<?= $base_url ?>assets/img/word.png" alt="Word Icon" class="file-icon ms-3" style="max-width: 100px;" />
                   </div>
               </div>
           <?php else: ?>
@@ -111,7 +108,7 @@ $row = mysqli_fetch_assoc($query);
                           <p>File lampiran surat Keluar ini bertipe <strong>PDF</strong>, silakan klik link di bawah ini untuk melihat file lampiran tersebut.</p>
                           <a href="<?= $file_path ?>" target="_blank"><?= htmlspecialchars($file) ?></a>
                       </div>
-                      <img src="./assets/img/pdf.png" alt="PDF Icon" class="file-icon ms-3" style="max-width: 100px;" />
+                      <img src="<?= $base_url ?>assets/img/pdf.png" alt="PDF Icon" class="file-icon ms-3" style="max-width: 100px;" />
                   </div>
               </div>
           <?php endif; ?>

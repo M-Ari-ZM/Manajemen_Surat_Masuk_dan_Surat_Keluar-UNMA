@@ -1,12 +1,7 @@
 <?php
-session_start();
-include_once '../../config/koneksi.php';
-
-// Redirect ke login jika belum login
-if (!isset($_SESSION['nama']) || !isset($_SESSION['admin'])) {
-    header("Location: login.php");
-    exit();
-} 
+require_once '../../config/helpers.php';
+requireLogin();
+include_once '../../config/koneksi.php'; 
 
 
 include '../../layouts/header.php';
@@ -93,9 +88,9 @@ if ($formSubmitted) {
                   <?php if (in_array($ext, ['jpg', 'jpeg', 'png', 'gif'])): ?>
                         <img src="<?= $base_url . 'upload/surat_masuk/' . $surat['file'] ?>" class="card-img-top" alt="Surat Masuk" style="height: 250px; object-fit: cover;">
                     <?php elseif ($ext === 'pdf'): ?>
-                        <img src="assets/img/pdf.png" class="card-img-top" alt="PDF File" style="height: 250px; object-fit: contain; padding: 20px;">
+                        <img src="<?= $base_url ?>assets/img/pdf.png" class="card-img-top" alt="PDF File" style="height: 250px; object-fit: contain; padding: 20px;">
                     <?php else: ?>
-                        <img src="assets/img/word.png" class="card-img-top" alt="File" style="height: 250px; object-fit: contain; padding: 20px;">
+                        <img src="<?= $base_url ?>assets/img/word.png" class="card-img-top" alt="File" style="height: 250px; object-fit: contain; padding: 20px;">
                     <?php endif; ?>
 
                     <div class="card-body text-center">

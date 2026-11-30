@@ -1,5 +1,6 @@
 <?php
-session_start();
+require_once '../../config/helpers.php';
+requireAdmin();
 include_once '../../config/koneksi.php';
 
 // Fungsi restore database
@@ -58,19 +59,7 @@ include '../../layouts/header.php';
 include '../../layouts/navbar.php';
 include '../../layouts/sidebar.php';
 
-if (empty($_SESSION['admin'])) {
-    $_SESSION['err'] = '<strong>ERROR!</strong> Anda harus login terlebih dahulu.';
-    header("Location: login.php");
-    exit;
-} else {
-    if ($_SESSION['admin'] != 1) {
-        echo '<script>
-                alert("ERROR! Anda tidak memiliki hak akses untuk membuka halaman ini");
-                window.location.href="logout.php";
-              </script>';
-        exit;
-    }
-}
+
 ?> 
 
 

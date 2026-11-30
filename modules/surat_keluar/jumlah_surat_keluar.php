@@ -1,37 +1,6 @@
 <?php
-session_start();
-
-//notif
-        if (isset($_GET['info'])) {
-          if ($_GET['info'] == "gagal") { ?>
-            <div class="alert alert-warning alert-dismissible">
-              <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-              <h5><i class="icon fas fa-exclamation-triangle"></i> Mohon Maaf</h5>
-              Login gagal! Username atau password salah.
-            </div>
-        <?php 
-          } else if ($_GET['info'] == "logout") { ?>
-            <div class="alert alert-success alert-dismissible">
-              <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-              <h5><i class="icon fas fa-check"></i> Terimakasih</h5>
-              Anda telah berhasil logout.
-            </div>
-        <?php 
-          } else if ($_GET['info'] == "login") { ?>
-            <div class="alert alert-info alert-dismissible">
-              <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-              <h5><i class="icon fas fa-info"></i> Mohon Maaf</h5>
-              Anda harus login terlebih dahulu.
-            </div>
-        <?php 
-          }
-        }
-
-          // Redirect ke login jika belum login
-          if (!isset($_SESSION['nama']) || !isset($_SESSION['admin'])) {
-            header("Location: login.php");
-            exit();
-          }
+require_once '../../config/helpers.php';
+requireLogin();
           include_once '../../config/koneksi.php';
           $itemsPerPage = isset($_GET['itemsPerPage']) ? (int)$_GET['itemsPerPage'] : 5;
           $page = isset($_GET['page']) ? (int)$_GET['page'] : 1;
@@ -39,7 +8,8 @@ session_start();
           $offset = ($page - 1) * $itemsPerPage;
           $search = isset($_GET['search']) ? $_GET['search'] : '';
           if ($search != '') {
-            $result = mysqli_query($koneksi, "SELECT COUNT(*) AS total FROM tbl_surat_keluar WHERE no_surat LIKE '%$search%' OR asal_surat LIKE '%$search%'");
+            $searchSafe = mysqli_real_escape_string($koneksi, $search);
+            $result = mysqli_query($koneksi, "SELECT COUNT(*) AS total FROM tbl_surat_keluar WHERE no_surat LIKE '%$searchSafe%' OR tujuan LIKE '%$searchSafe%'");
           } else {
             $result = mysqli_query($koneksi, "SELECT COUNT(*) AS total FROM tbl_surat_keluar");
           }
@@ -47,7 +17,7 @@ session_start();
           $totalData = $row['total'];
 
           if ($search != '') {
-            $query = mysqli_query($koneksi, "SELECT * FROM tbl_surat_keluar WHERE no_surat LIKE '%$search%' OR asal_surat LIKE '%$search%' LIMIT $itemsPerPage OFFSET $offset");
+            $query = mysqli_query($koneksi, "SELECT * FROM tbl_surat_keluar WHERE no_surat LIKE '%$searchSafe%' OR tujuan LIKE '%$searchSafe%' LIMIT $itemsPerPage OFFSET $offset");
           } else {
             $query = mysqli_query($koneksi, "SELECT * FROM tbl_surat_keluar LIMIT $itemsPerPage OFFSET $offset");
           }
@@ -476,29 +446,6 @@ include '../../layouts/footer.php';
     window.location.href = url.toString();
   });
 
-  // Search suggestion (autocomplete)
-  $('#search').on('input', function() {
-    var query = $(this).val();
-    if(query.length >= 2) {
-      $.ajax({
-        url: 'autocomplete_klasifikasi.php',
-        method: 'GET',
-        data: {q: query},
-        success: function(data) {
-          $('#search-suggestions').html(data).show();
-        }
-      });
-    } else {
-      $('#search-suggestions').hide();
-    }
-  });
-
-  // Klik suggestion untuk isi input dan submit form
-  $(document).on('click', '.search-suggestion-item', function() {
-    var val = $(this).text();
-    $('#search').val(val);
-    $('#search-suggestions').hide();
-    $('form').submit();
-  });
+  // Autocomplete dinonaktifkan (endpoint autocomplete_klasifikasi.php belum tersedia)
 </script>
 

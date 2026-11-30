@@ -1,12 +1,7 @@
 <?php
-session_start();
+require_once '../../config/helpers.php';
+requireLogin();
 include_once '../../config/koneksi.php';
-
-// Redirect ke login jika belum login
-if (!isset($_SESSION['nama']) || !isset($_SESSION['admin'])) {
-    header("Location: login.php");
-    exit();
-}
 
 include '../../layouts/header.php';
 include '../../layouts/navbar.php';

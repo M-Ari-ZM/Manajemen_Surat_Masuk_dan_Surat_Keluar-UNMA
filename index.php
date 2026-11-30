@@ -1,41 +1,12 @@
 <?php
-session_start();
+require_once 'config/helpers.php';
+requireLogin();
 
-//notif
-        if (isset($_GET['info'])) {
-          if ($_GET['info'] == "gagal") { ?>
-            <div class="alert alert-warning alert-dismissible">
-              <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-              <h5><i class="icon fas fa-exclamation-triangle"></i> Mohon Maaf</h5>
-              Login gagal! Username atau password salah.
-            </div>
-        <?php 
-          } else if ($_GET['info'] == "logout") { ?>
-            <div class="alert alert-success alert-dismissible">
-              <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-              <h5><i class="icon fas fa-check"></i> Terimakasih</h5>
-              Anda telah berhasil logout.
-            </div>
-        <?php 
-          } else if ($_GET['info'] == "login") { ?>
-            <div class="alert alert-info alert-dismissible">
-              <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-              <h5><i class="icon fas fa-info"></i> Mohon Maaf</h5>
-              Anda harus login terlebih dahulu.
-            </div>
-        <?php 
-          }
-        }
-
-         if(!isset($_SESSION['status']) || $_SESSION['status'] != "login"){
-    header("Location: modules/auth/login.php?info=login");
-    exit();
-}
-          include 'config/koneksi.php';
-          include 'layouts/header.php';
-          include 'layouts/navbar.php';
-          include 'layouts/sidebar.php';
-          ?>
+include 'config/koneksi.php';
+include 'layouts/header.php';
+include 'layouts/navbar.php';
+include 'layouts/sidebar.php';
+?>
   <!-- Content Wrapper. Contains page content -->
   <div class="content-wrapper">
     <!-- Content Header (Page header) -->

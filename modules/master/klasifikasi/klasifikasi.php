@@ -29,7 +29,7 @@ if (isset($_GET['info'])) {
 
 // Redirect ke login jika belum login
 if (!isset($_SESSION['nama']) || !isset($_SESSION['admin'])) {
-  header("Location: login.php");
+  header("Location: /unma/modules/auth/login.php?info=login");
   exit();
 }
 
@@ -326,7 +326,7 @@ include '../../../layouts/sidebar.php';
             <span aria-hidden="true">&times;</span>
           </button>
         </div>
-        <form action="simpan_klasifikasi.php" method="post">
+        <form action="actions/tambahkla.php" method="post">
           <div class="modal-body">
             <div class="form-group">
               <label for="kode">Kode</label>
@@ -424,27 +424,6 @@ $(document).ready(function() {
     window.location.href = url.toString();
   });
 
-  $('#search').on('input', function() {
-    var query = $(this).val();
-    if(query.length >= 2) {
-      $.ajax({
-        url: 'autocomplete_klasifikasi.php',
-        method: 'GET',
-        data: {q: query},
-        success: function(data) {
-          $('#search-suggestions').html(data).show();
-        }
-      });
-    } else {
-      $('#search-suggestions').hide();
-    }
-  });
-
-  $(document).on('click', '.search-suggestion-item', function() {
-    var val = $(this).text();
-    $('#search').val(val);
-    $('#search-suggestions').hide();
-    $('form').submit();
-  });
+  // Autocomplete dinonaktifkan (endpoint autocomplete_klasifikasi.php belum tersedia)
 });
 </script>

@@ -1,10 +1,6 @@
 <?php
-session_start();
-
-if (!isset($_SESSION['nama']) || !isset($_SESSION['admin'])) {
-    header("Location: login.php");
-    exit();
-}
+require_once '../../../config/helpers.php';
+requireLogin();
 
 include_once '../../../config/koneksi.php';
 include '../../../layouts/header.php';

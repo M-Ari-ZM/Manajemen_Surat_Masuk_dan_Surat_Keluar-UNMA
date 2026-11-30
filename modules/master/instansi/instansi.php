@@ -1,5 +1,7 @@
 <?php
-session_start();
+require_once '../../../config/helpers.php';
+requireLogin();
+/*
 
 if (isset($_GET['info'])) {
   if ($_GET['info'] == "gagal") { ?>
@@ -26,7 +28,7 @@ if (isset($_GET['info'])) {
   }
 }
 if (!isset($_SESSION['nama']) || !isset($_SESSION['admin'])) {
-  header("Location: login.php");
+  header("Location: /unma/modules/auth/login.php?info=login");
   exit();
 }
 include_once '../../../config/koneksi.php';

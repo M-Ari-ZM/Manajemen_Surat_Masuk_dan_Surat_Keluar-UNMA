@@ -2,7 +2,7 @@
 session_start();
 // Redirect ke login jika belum login
 if (!isset($_SESSION['nama']) || !isset($_SESSION['admin'])) {
-    header("Location: login.php");
+    header("Location: /unma/modules/auth/login.php?info=login");
     exit();
 }
 
@@ -92,7 +92,7 @@ if (isset($_REQUEST['nama_file'])) {
             echo '<script>alert("File tidak ditemukan!"); window.location.href="backup.php";</script>';
         }
     } else {
-        echo '<script>alert("Hanya file SQL yang bisa didownload!"); window.location.href="logout.php";</script>';
+        echo '<script>alert("Hanya file SQL yang bisa didownload!"); window.location.href="/unma/modules/auth/logout.php";</script>';
     }
 }
 

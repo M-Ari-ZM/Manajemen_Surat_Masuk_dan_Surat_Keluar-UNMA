@@ -1,15 +1,12 @@
 <?php
-session_start();
+require_once '../../../config/helpers.php';
+requireLogin();
 include_once '../../../config/koneksi.php';
 include '../../../layouts/header.php';
 
 // indoDate() telah dimuat secara terpusat dari config/helpers.php
 
-if (empty($_SESSION['admin'])) {
-    $_SESSION['err'] = '<strong>ERROR!</strong> Anda harus login terlebih dahulu.';
-    header("Location: ../login.php");
-    die();
-}
+
 
 $dari_tanggal = isset($_GET['dari_tanggal']) ? $_GET['dari_tanggal'] : '';
 $sampai_tanggal = isset($_GET['sampai_tanggal']) ? $_GET['sampai_tanggal'] : '';

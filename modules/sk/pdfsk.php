@@ -1,5 +1,5 @@
 <?php
-require('vendor/fpdf.php');
+require('../../libs/fpdf/fpdf.php');
 include_once '../../config/koneksi.php';
 
 class PDF extends FPDF {

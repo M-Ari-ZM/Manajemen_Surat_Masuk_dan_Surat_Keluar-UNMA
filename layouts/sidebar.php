@@ -6,7 +6,7 @@
     <!-- Brand Logo -->
     <a href="<?= $base_url ?>index.php" class="brand-link">
       <img src="<?= $base_url ?>upload/unma.png" alt="AdminLTE Logo" class="brand-image img-circle elevation-3" style="opacity: .8">
-      <span class="brand-text font-weight-light ">UNIVERSITAS <br>MAJALENGKA</span>
+      <span class="brand-text font-weight-light ">UNIV. MAJALENGKA</span>
     </a>
 
      <!-- Sidebar -->

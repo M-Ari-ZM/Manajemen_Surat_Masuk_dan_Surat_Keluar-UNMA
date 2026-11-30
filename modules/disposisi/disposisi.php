@@ -1,38 +1,7 @@
 <?php
-session_start();
-
-//notif
-        if (isset($_GET['info'])) {
-          if ($_GET['info'] == "gagal") { ?>
-            <div class="alert alert-warning alert-dismissible">
-              <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-              <h5><i class="icon fas fa-exclamation-triangle"></i> Mohon Maaf</h5>
-              Login gagal! Username atau password salah.
-            </div>
-        <?php 
-          } else if ($_GET['info'] == "logout") { ?>
-            <div class="alert alert-success alert-dismissible">
-              <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-              <h5><i class="icon fas fa-check"></i> Terimakasih</h5>
-              Anda telah berhasil logout.
-            </div>
-        <?php 
-          } else if ($_GET['info'] == "login") { ?>
-            <div class="alert alert-info alert-dismissible">
-              <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-              <h5><i class="icon fas fa-info"></i> Mohon Maaf</h5>
-              Anda harus login terlebih dahulu.
-            </div>
-        <?php 
-          }
-        }
-
-          // Redirect ke login jika belum login
-          if (!isset($_SESSION['nama']) || !isset($_SESSION['admin'])) {
-            header("Location: login.php");
-            exit();
-          }
-          include_once '../../config/koneksi.php';
+require_once '../../config/helpers.php';
+requireLogin();
+include_once '../../config/koneksi.php';
           include '../../layouts/header.php';
           include '../../layouts/navbar.php';
           include '../../layouts/sidebar.php';
@@ -121,7 +90,8 @@ session_start();
 
                     $search = isset($_GET['search']) ? $_GET['search'] : '';
                     if ($search != '') {
-                      $query = mysqli_query($koneksi, "SELECT * FROM tbl_disposisi WHERE no_surat LIKE '%$search%' OR no_agenda LIKE '%$search%'");
+                      $searchSafe = mysqli_real_escape_string($koneksi, $search);
+                      $query = mysqli_query($koneksi, "SELECT tbl_disposisi.* FROM tbl_disposisi LEFT JOIN tbl_surat_masuk ON tbl_disposisi.id_surat = tbl_surat_masuk.id_surat WHERE tbl_surat_masuk.no_surat LIKE '%$searchSafe%' OR tbl_surat_masuk.no_agenda LIKE '%$searchSafe%' OR tbl_disposisi.tujuan LIKE '%$searchSafe%' OR tbl_disposisi.isi_disposisi LIKE '%$searchSafe%'");
                     } else if (isset($_GET['id_surat'])) {
                       $id_surat = $_GET['id_surat'];
                       $query = mysqli_query($koneksi, "SELECT * FROM tbl_disposisi WHERE id_surat = '$id_surat'");

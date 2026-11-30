@@ -1,15 +1,12 @@
 <?php
-session_start();
+require_once '../../../config/helpers.php';
+requireLogin();
 include_once '../../../config/koneksi.php';
 
 // Fungsi format tanggal ke Bahasa Indonesia
 // indoDate() telah dimuat secara terpusat dari config/helpers.php
 
-if (empty($_SESSION['admin'])) {
-    $_SESSION['err'] = '<strong>ERROR!</strong> Anda harus login terlebih dahulu.';
-    header("Location: ../login.php");
-    exit();
-}
+
 
 // Ambil parameter filter
 $dari_tanggal = isset($_GET['dari_tanggal']) ? $_GET['dari_tanggal'] : '';

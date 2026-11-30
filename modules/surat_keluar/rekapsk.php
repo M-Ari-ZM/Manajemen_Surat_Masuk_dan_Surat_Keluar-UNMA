@@ -1,37 +1,6 @@
 <?php
-session_start();
-
-//notif
-        if (isset($_GET['info'])) {
-          if ($_GET['info'] == "gagal") { ?>
-            <div class="alert alert-warning alert-dismissible">
-              <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-              <h5><i class="icon fas fa-exclamation-triangle"></i> Mohon Maaf</h5>
-              Login gagal! Username atau password salah.
-            </div>
-        <?php 
-          } else if ($_GET['info'] == "logout") { ?>
-            <div class="alert alert-success alert-dismissible">
-              <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-              <h5><i class="icon fas fa-check"></i> Terimakasih</h5>
-              Anda telah berhasil logout.
-            </div>
-        <?php 
-          } else if ($_GET['info'] == "login") { ?>
-            <div class="alert alert-info alert-dismissible">
-              <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-              <h5><i class="icon fas fa-info"></i> Mohon Maaf</h5>
-              Anda harus login terlebih dahulu.
-            </div>
-        <?php 
-          }
-        }
-
-          // Redirect ke login jika belum login
-          if (!isset($_SESSION['nama']) || !isset($_SESSION['admin'])) {
-            header("Location: login.php");
-            exit();
-          }
+require_once '../../config/helpers.php';
+requireLogin();
           include_once '../../config/koneksi.php';
           include '../../layouts/header.php';
           include '../../layouts/navbar.php';

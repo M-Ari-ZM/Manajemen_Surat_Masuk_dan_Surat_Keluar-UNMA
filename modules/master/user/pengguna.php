@@ -1,60 +1,6 @@
 <?php
-session_start();
-include_once '../../../config/koneksi.php';
-
-if (isset($_POST['ubah_password_admin'])) {
-    if ($_SESSION['admin']['level'] !== 'Super Admin') {
-        die("Akses ditolak!");
-    }
-
-    $id_user = intval($_POST['id_user_password']);
-    $password_baru = md5($_POST['password_baru_admin']);
-
-    $update = mysqli_query($koneksi, "UPDATE tbl_user SET password='$password_baru' WHERE id_user=$id_user");
-
-    if ($update) {
-        echo "<script>alert('Password berhasil diubah!'); window.location='pengguna.php';</script>";
-    } else {
-        echo "<script>alert('Gagal mengubah password!'); window.location='pengguna.php';</script>";
-    }
-}
-
-
-if (isset($_GET['info'])) {
-  if ($_GET['info'] == "gagal") { ?>
-    <div class="alert alert-warning alert-dismissible">
-      <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-      <h5><i class="icon fas fa-exclamation-triangle"></i> Mohon Maaf</h5>
-      Login gagal! Username atau password salah.
-    </div>
-<?php 
-  } else if ($_GET['info'] == "logout") { ?>
-    <div class="alert alert-success alert-dismissible">
-      <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-      <h5><i class="icon fas fa-check"></i> Terimakasih</h5>
-      Anda telah berhasil logout.
-    </div>
-<?php 
-  } else if ($_GET['info'] == "login") { ?>
-    <div class="alert alert-info alert-dismissible">
-      <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-      <h5><i class="icon fas fa-info"></i> Mohon Maaf</h5>
-      Anda harus login terlebih dahulu.
-    </div>
-<?php 
-  } else if ($_GET['info'] == "noaction") { ?>
-    <div class="alert alert-warning alert-dismissible">
-      <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-      <h5><i class="icon fas fa-ban"></i> Tidak Diizinkan</h5>
-      Super Admin tidak dapat diedit atau dihapus.
-    </div>
-<?php }
-}
-
-if (!isset($_SESSION['nama']) || !isset($_SESSION['admin'])) {
-  header("Location: login.php");
-  exit();
-}
+require_once '../../../config/helpers.php';
+requireLogin();
 
 include_once '../../../config/koneksi.php';
 include '../../../layouts/header.php';
@@ -179,7 +125,7 @@ include '../../../layouts/sidebar.php';
                   <div class="modal fade" id="modal-password<?= $data['id_user']; ?>">
                     <div class="modal-dialog">
                       <div class="modal-content">
-                        <form method="post" action="ubah_password.php">
+                        <form method="post" action="../../auth/ubah_password.php">
                           <input type="hidden" name="id_user_password" value="<?= $data['id_user']; ?>">
                           <div class="modal-header">
                             <h5 class="modal-title">Ubah Password: <?= $data['username']; ?></h5>
