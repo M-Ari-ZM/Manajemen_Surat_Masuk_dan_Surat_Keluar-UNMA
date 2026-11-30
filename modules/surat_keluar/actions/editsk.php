@@ -9,6 +9,7 @@ if (isset($_POST['id_surat'])) {
     $keterangan   = $_POST['keterangan'];
     $tujuan       = $_POST['tujuan'];
     $tgl_surat    = $_POST['tgl_surat'];
+    $isi          = $_POST['isi'] ?? '';
 
     // Cek apakah no_agenda sudah digunakan (oleh data lain)
     $cek_agenda = mysqli_query($koneksi, "SELECT * FROM tbl_surat_keluar WHERE no_agenda = '$no_agenda' AND id_surat != '$id_surat'");
@@ -41,6 +42,7 @@ if (isset($_POST['id_surat'])) {
                         keterangan = '$keterangan',
                         tujuan = '$tujuan',
                         tgl_surat = '$tgl_surat',
+                        isi = '$isi',
                         file = '$fileName'
                       WHERE id_surat = '$id_surat'";
         } else {
@@ -50,7 +52,8 @@ if (isset($_POST['id_surat'])) {
                         no_surat = '$no_surat',
                         keterangan = '$keterangan',
                         tujuan = '$tujuan',
-                        tgl_surat = '$tgl_surat'
+                        tgl_surat = '$tgl_surat',
+                        isi = '$isi'
                       WHERE id_surat = '$id_surat'";
         }
     } else {
@@ -60,7 +63,8 @@ if (isset($_POST['id_surat'])) {
                     no_surat = '$no_surat',
                     keterangan = '$keterangan',
                     tujuan = '$tujuan',
-                    tgl_surat = '$tgl_surat'
+                    tgl_surat = '$tgl_surat',
+                    isi = '$isi'
                   WHERE id_surat = '$id_surat'";
     }
 

@@ -2,7 +2,7 @@
 require_once '../../config/helpers.php';
 requireLogin();
           include_once '../../config/koneksi.php';
-          $itemsPerPage = isset($_GET['itemsPerPage']) ? (int)$_GET['itemsPerPage'] : 5;
+          $itemsPerPage = max(1, isset($_GET['itemsPerPage']) ? (int)$_GET['itemsPerPage'] : 5);
           $page = isset($_GET['page']) ? (int)$_GET['page'] : 1;
           if ($page < 1) $page = 1;
           $offset = ($page - 1) * $itemsPerPage;
@@ -144,7 +144,7 @@ requireLogin();
                         <td><?= $data['tujuan'] ?></td>
                         <td><?= $data['no_surat'] ?><br><?= date('d-m-Y', strtotime($data['tgl_surat'])) ?></td>
                         <td>
-                          <?php if ($data['id_user'] == $_SESSION['id_user']): ?>
+                          <?php if ($data['id_user'] == $_SESSION['id_user'] || $_SESSION['admin'] == 1): ?>
                             <div class="mb-1">
                               <button class="btn btn-danger btn-sm" data-toggle="modal" data-target="#modal-ubah<?= $data['id_surat'] ?>">
                                 <i class="fas fa-edit"></i> Edit
@@ -232,27 +232,29 @@ requireLogin();
                                     <label>Tanggal Surat</label>
                                     <input type="date" name="tgl_surat" value="<?= $data['tgl_surat']; ?>" class="form-control">
                                   </div>
-                                 
+                                  <div class="form-group">
+                                    <label>Isi Ringkas</label>
+                                    <textarea name="isi" class="form-control" rows="3" placeholder="Isi ringkas surat"><?= htmlspecialchars($data['isi']); ?></textarea>
+                                  </div>
                                 </div>
                               </div>
                               <div class="form-group">
-                              <label for="fileUpload" class="d-block font-weight-bold">FILE</label>
+                              <label for="fileUpload<?= $data['id_surat'] ?>" class="d-block font-weight-bold">FILE</label>
                               <div class="custom-file">
-                                <input type="file" class="custom-file-input" id="fileUpload" name="file_surat"
+                                <input type="file" class="custom-file-input" id="fileUpload<?= $data['id_surat'] ?>" name="file_surat"
                                       accept=".jpg,.jpeg,.png,.doc,.docx,.pdf">
-                                <label class="custom-file-label" for="fileUpload"><?= $data['file']; ?></label>
+                                <label class="custom-file-label" for="fileUpload<?= $data['id_surat'] ?>" data-default-label="<?= $data['file'] ? htmlspecialchars($data['file']) : 'Upload file/scan gambar surat keluar' ?>"><?= $data['file'] ? htmlspecialchars($data['file']) : 'Upload file/scan gambar surat keluar' ?></label>
                               </div>
                               <small class="form-text text-danger mt-2">
                                 *Format file yang diperbolehkan: *.JPG, *.PNG, *.DOC, *.DOCX, *.PDF dan ukuran maksimal file 10 MB!
                               </small>
+                            </div>
                             </div>
                             <!-- Footer buttons -->
                             <div class="modal-footer justify-content-between">
                               <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
                               <button type="submit" class="btn btn-primary">Simpan</button>
                             </div>
-                           </div>
-                            </div> 
                           </form>
                           </div>
                         </div>

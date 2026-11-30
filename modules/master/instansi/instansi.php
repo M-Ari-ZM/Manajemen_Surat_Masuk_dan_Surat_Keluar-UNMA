@@ -1,36 +1,6 @@
 <?php
 require_once '../../../config/helpers.php';
 requireLogin();
-/*
-
-if (isset($_GET['info'])) {
-  if ($_GET['info'] == "gagal") { ?>
-    <div class="alert alert-warning alert-dismissible">
-      <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-      <h5><i class="icon fas fa-exclamation-triangle"></i> Mohon Maaf</h5>
-      Login gagal! Username atau password salah.
-    </div>
-<?php 
-  } else if ($_GET['info'] == "logout") { ?>
-    <div class="alert alert-success alert-dismissible">
-      <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-      <h5><i class="icon fas fa-check"></i> Terimakasih</h5>
-      Anda telah berhasil logout.
-    </div>
-<?php 
-  } else if ($_GET['info'] == "login") { ?>
-    <div class="alert alert-info alert-dismissible">
-      <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
-      <h5><i class="icon fas fa-info"></i> Mohon Maaf</h5>
-      Anda harus login terlebih dahulu.
-    </div>
-<?php 
-  }
-}
-if (!isset($_SESSION['nama']) || !isset($_SESSION['admin'])) {
-  header("Location: /unma/modules/auth/login.php?info=login");
-  exit();
-}
 include_once '../../../config/koneksi.php';
 include '../../../layouts/header.php';
 include '../../../layouts/navbar.php';
@@ -71,34 +41,34 @@ include '../../../layouts/sidebar.php';
               <div class="col-md-6">
                  <div class="form-group">
                    <label>Nama Instansi</label>
-                    <input type="text" name="nama" value="<?= $data['nama']; ?>" class="form-control" placeholder="Nomor Agenda">
+                    <input type="text" name="nama" value="<?= htmlspecialchars($data['nama'] ?? ''); ?>" class="form-control" placeholder="Nama Instansi">
                   </div>
                 <div class="form-group">
                    <label>Alamat</label>
-                    <input type="text" name="alamat" value="<?= $data['alamat']; ?>" class="form-control" placeholder="Nomor Agenda">
+                    <input type="text" name="alamat" value="<?= htmlspecialchars($data['alamat'] ?? ''); ?>" class="form-control" placeholder="Alamat">
                   </div>
                 <div class="form-group">
                    <label>Website</label>
-                    <input type="text" name="website" value="<?= $data['website']; ?>" class="form-control" placeholder="Nomor Agenda">
+                    <input type="text" name="website" value="<?= htmlspecialchars($data['website'] ?? ''); ?>" class="form-control" placeholder="Website">
                   </div>
               </div>
 
               <div class="col-md-6">
                 <div class="form-group">
                    <label>Nama Fakultas</label>
-                    <input type="text" name="institusi" value="<?= $data['institusi']; ?>" class="form-control" placeholder="Nomor Agenda">
+                    <input type="text" name="institusi" value="<?= htmlspecialchars($data['institusi'] ?? ''); ?>" class="form-control" placeholder="Nama Fakultas">
                   </div>
                 <div class="form-group">
                    <label>Nama Dekan</label>
-                    <input type="text" name="kepsek" value="<?= $data['kepsek']; ?>" class="form-control" placeholder="Nomor Agenda">
+                    <input type="text" name="kepsek" value="<?= htmlspecialchars($data['kepsek'] ?? ''); ?>" class="form-control" placeholder="Nama Dekan">
                   </div>
                 <div class="form-group">
                    <label>NIDN Dekan</label>
-                    <input type="text" name="nidn" value="<?= $data['nidn']; ?>" class="form-control" placeholder="Nomor Agenda">
+                    <input type="text" name="nidn" value="<?= htmlspecialchars($data['nidn'] ?? ''); ?>" class="form-control" placeholder="NIDN Dekan">
                   </div>
                 <div class="form-group">
                    <label>Email Fakultas</label>
-                    <input type="email" name="email" value="<?= $data['email']; ?>" class="form-control" placeholder="Nomor Agenda">
+                    <input type="email" name="email" value="<?= htmlspecialchars($data['email'] ?? ''); ?>" class="form-control" placeholder="Email Fakultas">
                   </div>
               </div>
             </div>
@@ -109,8 +79,8 @@ include '../../../layouts/sidebar.php';
                   <label for="fileUpload" class="font-weight-bold">FILE</label>
                   <div class="custom-file">
                     <input type="file" class="custom-file-input" id="fileUpload" name="file"
-                      accept=".jpg,.jpeg,.png,.doc,.docx,.pdf">
-                    <label class="custom-file-label" for="fileUpload"><?= $data['file']; ?></label>
+                      accept=".jpg,.jpeg,.png">
+                    <label class="custom-file-label" for="fileUpload"><?= htmlspecialchars($data['logo'] ?? 'Pilih file logo'); ?></label>
                   </div>
                   <small class="form-text text-danger mt-2">
                   *Format file yang diperbolehkan hanya *.JPG, *.PNG dan ukuran maksimal file 10 MB. Disarankan gambar berbentuk kotak atau lingkaran!

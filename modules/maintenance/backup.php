@@ -55,7 +55,7 @@ function backup($host, $user, $pass, $dbname, $nama_file, $tables = '*') {
     $return .= "\n\n";
 } 
     // Simpan ke file
-    $folder = 'backup/';
+    $folder = '../../backup/';
     if (!is_dir($folder)) {
         mkdir($folder, 0777, true);
     }
@@ -67,8 +67,8 @@ function backup($host, $user, $pass, $dbname, $nama_file, $tables = '*') {
 }
 
 if (isset($_REQUEST['nama_file'])) {
-    $back_dir = "backup/";
-    $file     = $back_dir . $_REQUEST['nama_file'];
+    $back_dir = "../../backup/";
+    $file     = $back_dir . basename($_REQUEST['nama_file']);
     $x        = explode('.', $file);
     $eks      = strtolower(end($x));
 
@@ -120,7 +120,7 @@ if (isset($_POST['backup'])) {
             <?php if (!empty($success)) { ?>
                 <div class="alert alert-success">
                     <strong>Sukses!</strong> Backup database berhasil. 
-                    <a href="backup/<?= $file ?>" class="btn btn-primary btn-sm ml-2">
+                    <a href="backup.php?nama_file=<?= urlencode($file) ?>" class="btn btn-primary btn-sm ml-2">
                         <i class="fas fa-download"></i> Download
                     </a>
                 </div>

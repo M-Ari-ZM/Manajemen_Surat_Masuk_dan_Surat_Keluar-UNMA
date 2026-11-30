@@ -36,7 +36,7 @@ if (!isset($_SESSION['nama']) || !isset($_SESSION['admin'])) {
 include_once '../../../config/koneksi.php';
 
 // Ambil jumlah data per halaman dari GET atau default 5
-$itemsPerPage = isset($_GET['itemsPerPage']) ? (int)$_GET['itemsPerPage'] : 5;
+$itemsPerPage = max(1, isset($_GET['itemsPerPage']) ? (int)$_GET['itemsPerPage'] : 5);
 
 // Ambil halaman aktif dari GET atau default 1
 $page = isset($_GET['page']) ? (int)$_GET['page'] : 1;
@@ -186,6 +186,7 @@ include '../../../layouts/sidebar.php';
                         <td><?= $data['nama'] ?></td>
                         <td><?= $data['uraian'] ?></td>
                         <td>
+                          <?php if ($_SESSION['id_user'] == 1 || $_SESSION['admin'] == 2): ?>
                           <div class="mb-1">
                             <button class="btn btn-danger btn-sm" data-toggle="modal" data-target="#modal-ubah<?= $data['id_klasifikasi'] ?>">
                               <i class="fas fa-edit"></i> Edit
@@ -194,6 +195,9 @@ include '../../../layouts/sidebar.php';
                               <i class="fas fa-trash"></i> Hapus
                             </button>
                           </div>
+                          <?php else: ?>
+                            <span class="text-muted">-</span>
+                          <?php endif; ?>
                         </td>
                       </tr>
 

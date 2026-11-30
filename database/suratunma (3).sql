@@ -183,7 +183,7 @@ CREATE TABLE `tbl_user` (
 --
 
 INSERT INTO `tbl_user` (`id_user`, `username`, `password`, `nama`, `nip`, `admin`) VALUES
-(1, 'hamim', '827ccb0eea8a706c4c34a16891f84e7b', 'Hamim', '102222373', 1),
+(1, 'hamim', '827ccb0eea8a706c4c34a16891f84e7b', 'Hamim', '102222373', 1);
 
 --
 -- Indexes for dumped tables

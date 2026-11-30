@@ -154,10 +154,10 @@
               <p>Restore Database</p>
             </a>
           </li>
-         <?php endif; ?>
-           <?php endif; ?>
+          <?php endif; ?>
         </ul>
       </li>
+    <?php endif; ?>
       
     </ul>
   </nav>

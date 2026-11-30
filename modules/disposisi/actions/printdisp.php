@@ -106,22 +106,22 @@ $query_disposisi = mysqli_query($koneksi, "SELECT * FROM tbl_disposisi WHERE id_
     </tr>
     <tr>
         <td class="label-cell" colspan="2">DARI</td>
-        <td class="data-cell" colspan="3">: <?= $data_surat['asal_surat']; ?></td>
+        <td class="data-cell" colspan="8">: <?= $data_surat['asal_surat']; ?></td>
         
     </tr>
     <tr>
         <td class="label-cell" colspan="2">PERIHAL</td>
-        <td class="data-cell" colspan="3">: <?= $data_surat['isi']; ?></td>
+        <td class="data-cell" colspan="8">: <?= $data_surat['isi']; ?></td>
         
     </tr>
     <tr>
         <td class="label-cell" colspan="2">TGL. SURAT</td>
-        <td class="data-cell" colspan="3">: <?= indoDate($data_surat['tgl_surat']); ?></td>
+        <td class="data-cell" colspan="8">: <?= indoDate($data_surat['tgl_surat']); ?></td>
        
     </tr>
     <tr>
         <td class="label-cell" colspan="2">NO. SURAT</td>
-        <td class="data-cell" colspan="3">: <?= $data_surat['no_surat']; ?></td>
+        <td class="data-cell" colspan="8">: <?= $data_surat['no_surat']; ?></td>
        
     </tr>
 

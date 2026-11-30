@@ -2,7 +2,7 @@
 require_once '../../config/helpers.php';
 requireLogin();
           include_once '../../config/koneksi.php';
-          $itemsPerPage = isset($_GET['itemsPerPage']) ? (int)$_GET['itemsPerPage'] : 5;
+          $itemsPerPage = max(1, isset($_GET['itemsPerPage']) ? (int)$_GET['itemsPerPage'] : 5);
           $page = isset($_GET['page']) ? (int)$_GET['page'] : 1;
           if ($page < 1) $page = 1;
           $offset = ($page - 1) * $itemsPerPage;
@@ -11,7 +11,7 @@ requireLogin();
           $whereClause = "WHERE 1=1"; 
           if ($search != '') {
             $searchSafe = mysqli_real_escape_string($koneksi, $search);
-            $whereClause .= " AND (sumber_sk LIKE '%$searchSafe%' OR no_sk LIKE '%$searchSafe%')";
+            $whereClause .= " AND (perihal LIKE '%$searchSafe%' OR sumber_sk LIKE '%$searchSafe%' OR no_sk LIKE '%$searchSafe%')";
           }
 
           if ($sumber_sk != '') {
@@ -62,7 +62,7 @@ requireLogin();
     <form method="GET" action="" class="form-inline">
       <input type="hidden" name="sumber_sk" value="<?= isset($_GET['sumber_sk']) ? htmlspecialchars($_GET['sumber_sk']) : '' ?>">
       <div class="input-group input-group-sm">
-        <input type="text" class="form-control" name="search" placeholder="Cari No surat atau asal surat..." value="<?= isset($_GET['search']) ? htmlspecialchars($_GET['search']) : '' ?>">
+        <input type="text" class="form-control" name="search" placeholder="Cari No SK, perihal, atau sumber SK..." value="<?= isset($_GET['search']) ? htmlspecialchars($_GET['search']) : '' ?>">
         <div class="input-group-append">
           <button class="btn btn-primary" type="submit"><i class="fas fa-search"></i></button>
         </div>

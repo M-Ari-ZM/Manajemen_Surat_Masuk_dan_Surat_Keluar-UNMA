@@ -28,7 +28,7 @@ if ($sumber_sk !== '') {
 }
 
 if ($search !== '') {
-    $whereClause .= " AND (sumber_sk LIKE '%$search%' OR no_sk LIKE '%$search%')";
+    $whereClause .= " AND (perihal LIKE '%$search%' OR sumber_sk LIKE '%$search%' OR no_sk LIKE '%$search%')";
 }
 
 // Jalankan query

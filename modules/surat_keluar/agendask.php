@@ -59,7 +59,7 @@ if ($formSubmitted) {
             <!-- Notifikasi Tanggal -->
             <?php if ($formSubmitted): ?>
                 <div class="alert alert-info mt-3" role="alert">
-                    Agenda Surat Masuk dari tanggal <strong><?= indoDate($dari_tanggal) ?></strong> sampai dengan tanggal <strong><?= indoDate($sampai_tanggal) ?></strong>.
+                    Agenda Surat Keluar dari tanggal <strong><?= indoDate($dari_tanggal) ?></strong> sampai dengan tanggal <strong><?= indoDate($sampai_tanggal) ?></strong>.
                 </div>
             <?php endif; ?>
 
@@ -67,7 +67,7 @@ if ($formSubmitted) {
             <?php if ($formSubmitted): ?>
                 <div class="card mt-3">
                     <div class="card-header d-flex justify-content-between">
-                        <h5>Data Agenda Surat Masuk</h5>
+                        <h5>Data Agenda Surat Keluar</h5>
                         <a href="actions/printask.php?dari_tanggal=<?= $dari_tanggal ?>&sampai_tanggal=<?= $sampai_tanggal ?>" target="_blank" class="btn btn-danger btn-sm">
                             <i class="fas fa-print"></i> Cetak
                         </a>

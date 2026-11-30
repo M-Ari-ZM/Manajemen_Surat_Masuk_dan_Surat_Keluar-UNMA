@@ -14,8 +14,6 @@
     <ul class="navbar-nav ml-auto">
       <!-- Navbar Search -->
       <li class="nav-item">
-       
-        </a>
         <div class="navbar-search-block">
           <form class="form-inline">
             <div class="input-group input-group-sm">
@@ -46,8 +44,6 @@
         <a class="dropdown-item" href="<?= $base_url ?>modules/auth/logout.php">Logout</a>
     </div>
 </li>
-
-
-    </div>
+    </ul>
   </nav>
   <!-- /.navbar -->

@@ -138,38 +138,12 @@ if(mysqli_num_rows($query) > 0){
             <tr>
                 <td>Keterangan</td>
                 <td colspan="4">: '.$row['keterangan'].'</td>
-            </tr>';
-
-        $query3 = mysqli_query($koneksi, "SELECT * FROM tbl_disposisi 
-            JOIN tbl_surat_masuk ON tbl_disposisi.id_surat = tbl_surat_masuk.id_surat 
-            WHERE tbl_disposisi.id_surat='$id_surat'");
-
-        if(mysqli_num_rows($query3) > 0){
-            $row3 = mysqli_fetch_array($query3);
-            echo '
+            </tr>
             <tr>
-            <td colspan="3">  
-                <strong>Instruksi/Informasi:</strong><br>
-                '.$row3['isi'].'<br><br>
-                <div class="spacer-100"></div>
-                <strong>Catatan:</strong><br>
-                '.$row3['catatan'].'
-                <div class="spacer-150"></div>
-            </td>
-            <td colspan="2">
-                <strong>Diteruskan Kepada:</strong><br>
-                '.$row3['tujuan'].'
-            </td>
-        </tr>';
-        } else {
-            echo '
-            <tr>
-                <td colspan="3" style="height: 200px; vertical-align: top;"><strong>Instruksi/Informasi:</strong><br>'.$row['isi'].'</td>
-                <td colspan="2" style="height: 200px; vertical-align: top;"><strong>Diteruskan Kepada:</strong><br>'.$row['tujuan'].'</td>
-            </tr>';
-        }
-
-        echo '</table>';
+                <td colspan="3" style="height: 200px; vertical-align: top;"><strong>Instruksi/Informasi:</strong><br>' . htmlspecialchars($row['isi']) . '</td>
+                <td colspan="2" style="height: 200px; vertical-align: top;"><strong>Diteruskan Kepada:</strong><br>' . htmlspecialchars($row['tujuan']) . '</td>
+            </tr>
+        </table>';
     }
 }
 ?>

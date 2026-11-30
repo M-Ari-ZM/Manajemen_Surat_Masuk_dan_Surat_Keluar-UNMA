@@ -11,7 +11,7 @@ function restore($host, $username, $password, $database, $file) {
         return;
     }
 
-    $backupDir = 'backup/';
+    $backupDir = '../../backup/';
     if (!is_dir($backupDir)) {
         mkdir($backupDir, 0755, true);
     }
@@ -50,7 +50,19 @@ function restore($host, $username, $password, $database, $file) {
 
 // Proses restore jika form disubmit, harus di atas agar header redirect bisa jalan tanpa error
 if (isset($_POST['restore'])) {
-      restore($host, $username, $password, $database, $_FILES['file']);
+    $idUser = (int)($_SESSION['id_user'] ?? 0);
+    $inputPassword = $_POST['password'] ?? '';
+    $stmtUser = $koneksi->prepare("SELECT password FROM tbl_user WHERE id_user = ?");
+    $stmtUser->bind_param("i", $idUser);
+    $stmtUser->execute();
+    $resUser = $stmtUser->get_result()->fetch_assoc();
+
+    $passwordValid = $resUser && (password_verify($inputPassword, $resUser['password']) || md5($inputPassword) === $resUser['password']);
+    if (!$passwordValid) {
+        $_SESSION['errUpload'] = 'Password salah! Restore database dibatalkan.';
+    } else {
+        restore($host, $username, $password, $database, $_FILES['file']);
+    }
     header("Location: restore.php");
     exit;
 }

@@ -2,7 +2,7 @@
 require_once '../../config/helpers.php';
 requireLogin();
           include_once '../../config/koneksi.php';
-          $itemsPerPage = isset($_GET['itemsPerPage']) ? (int)$_GET['itemsPerPage'] : 5;
+          $itemsPerPage = max(1, isset($_GET['itemsPerPage']) ? (int)$_GET['itemsPerPage'] : 5);
           $page = isset($_GET['page']) ? (int)$_GET['page'] : 1;
           if ($page < 1) $page = 1;
           $offset = ($page - 1) * $itemsPerPage;
@@ -209,7 +209,7 @@ requireLogin();
                                 </div>
                                 <div class="form-group">
                                   <label>Isi Ringkas</label>
-                                  <textarea name="isi" class="form-control" rows="3"></textarea>
+                                  <textarea name="isi" class="form-control" rows="3"><?= htmlspecialchars($data['isi']); ?></textarea>
                                 </div>
                                 <div class="form-group">
                                   <label>Tanggal Surat</label>

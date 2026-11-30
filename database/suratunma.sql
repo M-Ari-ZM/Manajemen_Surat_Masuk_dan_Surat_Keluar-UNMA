@@ -24,6 +24,22 @@ SET time_zone = "+00:00";
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `sk`
+--
+
+CREATE TABLE IF NOT EXISTS `sk` (
+  `id_sk` int NOT NULL AUTO_INCREMENT,
+  `no_sk` varchar(100) NOT NULL,
+  `tgl_sk` date NOT NULL,
+  `perihal` varchar(255) NOT NULL,
+  `sumber_sk` enum('Rektorat','Fakultas','Yayasan') NOT NULL,
+  `file` varchar(255) NOT NULL,
+  PRIMARY KEY (`id_sk`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `tbl_disposisi`
 --
 
@@ -51,7 +67,7 @@ CREATE TABLE `tbl_instansi` (
   `status` varchar(150) NOT NULL,
   `alamat` varchar(150) NOT NULL,
   `kepsek` varchar(50) NOT NULL,
-  `nip` varchar(25) NOT NULL,
+  `nidn` varchar(25) DEFAULT NULL,
   `website` varchar(50) NOT NULL,
   `email` varchar(50) NOT NULL,
   `logo` varchar(250) NOT NULL,
@@ -62,7 +78,7 @@ CREATE TABLE `tbl_instansi` (
 -- Dumping data for table `tbl_instansi`
 --
 
-INSERT INTO `tbl_instansi` (`id_instansi`, `institusi`, `nama`, `status`, `alamat`, `kepsek`, `nip`, `website`, `email`, `logo`, `id_user`) VALUES
+INSERT INTO `tbl_instansi` (`id_instansi`, `institusi`, `nama`, `status`, `alamat`, `kepsek`, `nidn`, `website`, `email`, `logo`, `id_user`) VALUES
 (1, 'Fakultas Teknik', 'Universitas Majalengka', 'Terakreditasi B', 'Jl. Raya K H Abdul Halim No.103, Majalengka Kulon, Kec. Majalengka, Kabupaten Majalengka, Jawa Barat 45418', 'Doni Susandy', '-', 'https://unma.ac.id', 'universitasmajalengkat@gmail.com', 'unma.png', 1);
 
 -- --------------------------------------------------------
@@ -161,20 +177,22 @@ INSERT INTO `tbl_surat_masuk` (`id_surat`, `no_agenda`, `no_surat`, `asal_surat`
 CREATE TABLE `tbl_user` (
   `id_user` tinyint NOT NULL,
   `username` varchar(30) NOT NULL,
-  `password` varchar(35) NOT NULL,
+  `email` varchar(255) NOT NULL DEFAULT '',
+  `password` varchar(255) NOT NULL,
   `nama` varchar(50) NOT NULL,
   `nip` varchar(25) NOT NULL,
-  `admin` tinyint(1) NOT NULL
+  `admin` tinyint(1) NOT NULL,
+  `reset_token` varchar(255) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
 --
 -- Dumping data for table `tbl_user`
 --
 
-INSERT INTO `tbl_user` (`id_user`, `username`, `password`, `nama`, `nip`, `admin`) VALUES
-(1, 'hamim', '827ccb0eea8a706c4c34a16891f84e7b', 'Hamim', '102222373', 1),
-(3, 'User1', '827ccb0eea8a706c4c34a16891f84e7b', 'User', '1', 2),
-(4, 'malik', '827ccb0eea8a706c4c34a16891f84e7b', 'malik', '10222333', 3);
+INSERT INTO `tbl_user` (`id_user`, `username`, `email`, `password`, `nama`, `nip`, `admin`, `reset_token`) VALUES
+(1, 'hamim', '', '827ccb0eea8a706c4c34a16891f84e7b', 'Hamim', '102222373', 1, NULL),
+(3, 'User1', '', '827ccb0eea8a706c4c34a16891f84e7b', 'User', '1', 2, NULL),
+(4, 'malik', '', '827ccb0eea8a706c4c34a16891f84e7b', 'malik', '10222333', 3, NULL);
 
 --
 -- Indexes for dumped tables

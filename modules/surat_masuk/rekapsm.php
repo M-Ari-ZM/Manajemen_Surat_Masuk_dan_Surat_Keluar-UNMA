@@ -161,8 +161,9 @@ requireLogin();
                   <?php
                   $no = 1;
 
-                  if ($formSubmitted && !empty($result)) {
-                      foreach ($result as $data) {
+                  if ($formSubmitted) {
+                      if (!empty($result)) {
+                          foreach ($result as $data) {
                   ?>
                       <tr>
                           <td><?= $no++ ?></td>
@@ -183,6 +184,9 @@ requireLogin();
                           </td>
                       </tr>
                   <?php
+                          }
+                      } else {
+                          echo '<tr><td colspan="7" class="text-center text-muted">Data tidak ditemukan pada rentang tanggal tersebut.</td></tr>';
                       }
                   } else {
                       $search = isset($_GET['search']) ? $_GET['search'] : '';
