@@ -8,8 +8,8 @@ $current_uri  = $_SERVER['REQUEST_URI'];
 $is_transaksi = in_array($current_page, ['jumlah_surat_masuk.php', 'jumlah_surat_keluar.php', 'detail.php', 'degsk.php']);
 $is_agenda    = in_array($current_page, ['agendasm.php', 'agendask.php']);
 $is_galeri    = in_array($current_page, ['galerism.php', 'galerisk.php']);
-$is_setting   = in_array($current_page, ['instansi.php', 'pengguna.php', 'backup.php', 'restore.php']);
-$is_beranda   = ($current_page == 'index.php');
+$is_setting   = in_array($current_page, ['instansi.php', 'pengguna.php', 'backup.php', 'restore.php']) || (strpos($current_uri, '/modules/settings/') !== false);
+$is_beranda   = ($current_page == 'index.php') && !$is_setting;
 $is_referensi = ($current_page == 'klasifikasi.php');
 ?>
 
@@ -130,44 +130,13 @@ $is_referensi = ($current_page == 'klasifikasi.php');
      <?php endif; ?>
 
     <?php if ($_SESSION['id_user'] == 1 || $_SESSION['admin'] == 2): ?>
-      <li class="nav-item has-treeview <?= $is_setting ? 'menu-open' : '' ?>">
-        <a href="#" class="nav-link <?= $is_setting ? 'active' : '' ?>">
+      <li class="nav-item">
+        <a href="<?= $base_url ?>modules/settings/index.php" class="nav-link <?= $is_setting ? 'active' : '' ?>">
           <i class="nav-icon fas fa-cog"></i>
           <p>
-           Pengaturan
-            <i class="fas fa-angle-left right"></i>
+            Pengaturan
           </p>
         </a>
-        <ul class="nav nav-treeview">
-          <?php if ($_SESSION['id_user'] == 1): ?>
-          <li class="nav-item">
-            <a href="<?= $base_url ?>modules/master/instansi/instansi.php" class="nav-link <?= ($current_page == 'instansi.php') ? 'active' : '' ?>">
-              <i class="far fa-circle nav-icon"></i>
-              <p>Instansi</p>
-            </a>
-          </li>
-           <?php endif; ?>
-          <li class="nav-item">
-            <a href="<?= $base_url ?>modules/master/user/pengguna.php" class="nav-link <?= ($current_page == 'pengguna.php') ? 'active' : '' ?>">
-              <i class="far fa-circle nav-icon"></i>
-              <p>User</p>
-            </a>
-          </li>
-          <?php if ($_SESSION['admin'] == 1): ?>
-          <li class="nav-item">
-            <a href="<?= $base_url ?>modules/maintenance/backup.php" class="nav-link <?= ($current_page == 'backup.php') ? 'active' : '' ?>">
-              <i class="far fa-circle nav-icon"></i>
-              <p>Backup Database</p>
-            </a>
-          </li>
-          <li class="nav-item">
-            <a href="<?= $base_url ?>modules/maintenance/restore.php" class="nav-link <?= ($current_page == 'restore.php') ? 'active' : '' ?>">
-              <i class="far fa-circle nav-icon"></i>
-              <p>Restore Database</p>
-            </a>
-          </li>
-          <?php endif; ?>
-        </ul>
       </li>
     <?php endif; ?>
       

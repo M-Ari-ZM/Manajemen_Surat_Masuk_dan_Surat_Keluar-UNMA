@@ -10,5 +10,5 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['id_user'])) {
     $stmt->execute() or die($stmt->error);
 }
 
-header("location:../pengguna.php?info=hapus");
+header("location:../../../settings/index.php?tab=user&info=hapus");
 exit;

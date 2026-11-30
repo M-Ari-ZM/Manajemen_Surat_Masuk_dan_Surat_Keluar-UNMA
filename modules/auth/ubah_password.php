@@ -17,8 +17,8 @@ if (isset($_POST['ubah_password_admin'])) {
     $stmt->bind_param("si", $password_baru, $id_user);
 
     if ($stmt->execute()) {
-        echo "<script>alert('Password berhasil diubah!'); window.location='../master/user/pengguna.php';</script>";
+        echo "<script>alert('Password berhasil diubah!'); window.location='../settings/index.php?tab=user&info=update';</script>";
     } else {
-        echo "<script>alert('Gagal mengubah password!'); window.location='../master/user/pengguna.php';</script>";
+        echo "<script>alert('Gagal mengubah password!'); window.location='../settings/index.php?tab=user';</script>";
     }
 }

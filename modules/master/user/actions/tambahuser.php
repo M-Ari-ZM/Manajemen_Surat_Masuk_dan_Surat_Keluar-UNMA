@@ -29,5 +29,5 @@ $stmt = $koneksi->prepare("INSERT INTO tbl_user (username, password, nama, nip, 
 $stmt->bind_param("ssssi", $username, $password, $nama, $nip, $admin);
 $stmt->execute() or die($stmt->error);
 
-header("Location: ../pengguna.php?info=simpan");
+header("Location: ../../../settings/index.php?tab=user&info=simpan");
 exit;

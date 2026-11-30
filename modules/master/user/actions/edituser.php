@@ -20,7 +20,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $cek->execute();
     $target = $cek->get_result()->fetch_assoc();
     if ($target && (int)$target['admin'] === 1) {
-        header("Location: ../pengguna.php?info=noaction");
+        header("Location: ../../../settings/index.php?tab=user&info=noaction");
         exit;
     }
 
@@ -32,7 +32,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $stmt->bind_param("ssii", $username, $nama, $admin, $id_user);
 
     if ($stmt->execute()) {
-        header("Location: ../pengguna.php?info=update");
+        header("Location: ../../../settings/index.php?tab=user&info=update");
         exit;
     } else {
         echo "Gagal update: " . $stmt->error;

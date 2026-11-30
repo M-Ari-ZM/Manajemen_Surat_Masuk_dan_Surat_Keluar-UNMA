@@ -31,8 +31,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     if ($stmt->execute()) {
-        echo "<script>alert('Data berhasil disimpan'); window.location.href='instansi.php?info=update';</script>";
+        echo "<script>alert('Data berhasil disimpan'); window.location.href='../../settings/index.php?tab=instansi&info=update';</script>";
     } else {
-        echo "<script>alert('Gagal menyimpan data.'); window.location.href='instansi.php';</script>";
+        echo "<script>alert('Gagal menyimpan data.'); window.location.href='../../settings/index.php?tab=instansi';</script>";
     }
 }
