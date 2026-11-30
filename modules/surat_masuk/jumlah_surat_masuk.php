@@ -6,7 +6,7 @@ requireLogin();
           $page = isset($_GET['page']) ? (int)$_GET['page'] : 1;
           if ($page < 1) $page = 1;
           $offset = ($page - 1) * $itemsPerPage;
-          $search = isset($_GET['search']) ? $_GET['search'] : '';
+          $search = isset($_GET['search']) ? mysqli_real_escape_string($koneksi, $_GET['search']) : '';
           if ($search != '') {
             $result = mysqli_query($koneksi, "SELECT COUNT(*) AS total FROM tbl_surat_masuk WHERE no_surat LIKE '%$search%' OR asal_surat LIKE '%$search%'");
           } else {
@@ -42,7 +42,7 @@ requireLogin();
     <!-- Main content -->
     <form method="GET" action="" class="form-inline d-flex justify-content-end mt-3 mb-1 position-relative" style="margin-right: 65px;">
       <div class="input-group input-group-sm">
-        <input type="text" id="search" class="form-control" name="search" placeholder="Cari No surat dan asal surat..." autocomplete="off" value="<?= isset($_GET['search']) ? $_GET['search'] : '' ?>">
+        <input type="text" id="search" class="form-control" name="search" placeholder="Cari No surat dan asal surat..." autocomplete="off" value="<?= isset($_GET['search']) ? e($_GET['search']) : '' ?>">
         <div class="input-group-append">
           <button class="btn btn-primary" type="submit"><i class="fas fa-search"></i></button>
         </div>

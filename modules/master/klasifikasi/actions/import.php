@@ -29,16 +29,21 @@ $ext = strtolower(pathinfo($fileName, PATHINFO_EXTENSION));
 
 $id_user = $_SESSION['id_user'];
 
-// Fungsi untuk insert data
+// Fungsi untuk insert data secara aman dengan prepared statement
 function insertData($koneksi, $kode, $nama, $uraian, $id_user) {
-    $kode = mysqli_real_escape_string($koneksi, trim($kode));
-    $nama = mysqli_real_escape_string($koneksi, trim($nama));
-    $uraian = mysqli_real_escape_string($koneksi, trim($uraian));
-    
+    $kode   = trim((string)$kode);
+    $nama   = trim((string)$nama);
+    $uraian = trim((string)$uraian);
+    $id_user = (int)$id_user;
+
     if ($kode !== '' && $nama !== '' && $uraian !== '') {
-        $cek = mysqli_query($koneksi, "SELECT * FROM tbl_klasifikasi WHERE kode='$kode'");
-        if (mysqli_num_rows($cek) == 0) {
-            mysqli_query($koneksi, "INSERT INTO tbl_klasifikasi (kode, nama, uraian, id_user) VALUES ('$kode', '$nama', '$uraian', '$id_user')");
+        $cek = $koneksi->prepare("SELECT id_klasifikasi FROM tbl_klasifikasi WHERE kode = ? LIMIT 1");
+        $cek->bind_param("s", $kode);
+        $cek->execute();
+        if ($cek->get_result()->num_rows === 0) {
+            $ins = $koneksi->prepare("INSERT INTO tbl_klasifikasi (kode, nama, uraian, id_user) VALUES (?, ?, ?, ?)");
+            $ins->bind_param("sssi", $kode, $nama, $uraian, $id_user);
+            $ins->execute();
         }
     }
 }

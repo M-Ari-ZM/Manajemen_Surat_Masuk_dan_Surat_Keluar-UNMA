@@ -14,9 +14,9 @@ requireLogin();
             $result = [];
 
             if ($formSubmitted) {
-                $dari_tanggal = $_POST['dari_tanggal'];
-                $sampai_tanggal = $_POST['sampai_tanggal'];
-                $search = isset($_GET['search']) ? $_GET['search'] : '';
+                $dari_tanggal = mysqli_real_escape_string($koneksi, $_POST['dari_tanggal']);
+                $sampai_tanggal = mysqli_real_escape_string($koneksi, $_POST['sampai_tanggal']);
+                $search = isset($_GET['search']) ? mysqli_real_escape_string($koneksi, $_GET['search']) : '';
 
                 if ($dari_tanggal !== "" && $sampai_tanggal !== "") {
                     $queryString = "SELECT * FROM tbl_surat_masuk WHERE tgl_diterima BETWEEN '$dari_tanggal' AND '$sampai_tanggal'";
@@ -47,7 +47,7 @@ requireLogin();
     <!-- Main content -->
     <form method="GET" action="" class="form-inline d-flex justify-content-end mt-3 mb-1 position-relative" style="margin-right: 65px;">
       <div class="input-group input-group-sm">
-        <input type="text" id="search" class="form-control" name="search" placeholder="Cari No surat dan agenda..." autocomplete="off" value="<?= isset($_GET['search']) ? $_GET['search'] : '' ?>">
+        <input type="text" id="search" class="form-control" name="search" placeholder="Cari No surat dan agenda..." autocomplete="off" value="<?= isset($_GET['search']) ? e($_GET['search']) : '' ?>">
         <div class="input-group-append">
           <button class="btn btn-primary" type="submit"><i class="fas fa-search"></i></button>
         </div>
@@ -121,7 +121,7 @@ requireLogin();
                           }, 3000);
                         </script>
                       <form method="post" action="">
-                        <input type="hidden" name="search" value="<?= isset($_GET['search']) ? $_GET['search'] : '' ?>">
+                        <input type="hidden" name="search" value="<?= isset($_GET['search']) ? e($_GET['search']) : '' ?>">
                           <div class="form-row align-items-end">
                               <div class="form-group col-md-4">
                                   <label for="dari_tanggal">Dari Tanggal</label>
@@ -189,7 +189,7 @@ requireLogin();
                           echo '<tr><td colspan="7" class="text-center text-muted">Data tidak ditemukan pada rentang tanggal tersebut.</td></tr>';
                       }
                   } else {
-                      $search = isset($_GET['search']) ? $_GET['search'] : '';
+                      $search = isset($_GET['search']) ? mysqli_real_escape_string($koneksi, $_GET['search']) : '';
                       if ($search != '') {
                           $query = mysqli_query($koneksi, "SELECT * FROM tbl_surat_masuk WHERE no_surat LIKE '%$search%' OR no_agenda LIKE '%$search%'");
                       } else {

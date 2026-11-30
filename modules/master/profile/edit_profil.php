@@ -1,25 +1,35 @@
 <?php
-session_start();
-require_once '../../../config/koneksi.php'; 
+require_once '../../../config/helpers.php';
+requireLogin();
+require_once '../../../config/koneksi.php';
 
-$id_user = $_POST['id_user'];
-$username = $_POST['username'];
-$nama = $_POST['nama'];
-$nip = $_POST['nip'];
-$password_lama = md5($_POST['password_lama']);  
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    header("Location: profil.php");
+    exit();
+}
 
-$query = mysqli_query($koneksi, "SELECT * FROM tbl_user WHERE id_user = '$id_user'");
-$data = mysqli_fetch_assoc($query);
+$id_user  = (int)$_SESSION['id_user'];
+$username = trim($_POST['username'] ?? '');
+$nama     = trim($_POST['nama'] ?? '');
+$nip      = trim($_POST['nip'] ?? '');
+$passLama = $_POST['password_lama'] ?? '';
+$passBaru = $_POST['password_baru'] ?? '';
 
-if ($password_lama === $data['password']) {
-    $update_query = "UPDATE tbl_user SET username = '$username', nama = '$nama', nip = '$nip'";
-    if (!empty($_POST['password_baru'])) {
-        $password_baru = md5($_POST['password_baru']); 
-        $update_query .= ", password = '$password_baru'";
+$stmt = $koneksi->prepare("SELECT password FROM tbl_user WHERE id_user = ? LIMIT 1");
+$stmt->bind_param("i", $id_user);
+$stmt->execute();
+$data = $stmt->get_result()->fetch_assoc();
+
+if ($data && (password_verify($passLama, $data['password']) || (strlen($data['password']) === 32 && hash_equals($data['password'], md5($passLama))))) {
+    if ($passBaru !== '') {
+        $hashBaru = password_hash($passBaru, PASSWORD_DEFAULT);
+        $upd = $koneksi->prepare("UPDATE tbl_user SET username = ?, nama = ?, nip = ?, password = ? WHERE id_user = ?");
+        $upd->bind_param("ssssi", $username, $nama, $nip, $hashBaru, $id_user);
+    } else {
+        $upd = $koneksi->prepare("UPDATE tbl_user SET username = ?, nama = ?, nip = ? WHERE id_user = ?");
+        $upd->bind_param("sssi", $username, $nama, $nip, $id_user);
     }
-
-    $update_query .= " WHERE id_user = '$id_user'";
-    mysqli_query($koneksi, $update_query);
+    $upd->execute();
     session_destroy();
     echo "<script>
         alert('Profil berhasil diupdate. Silakan login ulang.');
@@ -31,4 +41,3 @@ if ($password_lama === $data['password']) {
         window.location='profil.php';
     </script>";
 }
-?>

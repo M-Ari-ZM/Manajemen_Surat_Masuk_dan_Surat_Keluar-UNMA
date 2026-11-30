@@ -1,22 +1,20 @@
 <?php
-session_start();
-
+require_once '../../../../config/helpers.php';
+requireRole([1, 2]);
 include_once '../../../../config/koneksi.php';
 
-if (isset($_POST['kode'], $_POST['nama'], $_POST['uraian'])) {
-    $kode = $_POST['kode'];
-    $nama = $_POST['nama'];
-    $uraian = $_POST['uraian'];
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['kode'], $_POST['nama'], $_POST['uraian'])) {
+    $kode    = trim($_POST['kode']);
+    $nama    = trim($_POST['nama']);
+    $uraian  = trim($_POST['uraian']);
+    $id_user = (int)$_SESSION['id_user'];
 
-    $id_user = $_SESSION['id_user']; 
+    $stmt = $koneksi->prepare("INSERT INTO tbl_klasifikasi (kode, nama, uraian, id_user) VALUES (?, ?, ?, ?)");
+    $stmt->bind_param("sssi", $kode, $nama, $uraian, $id_user);
 
-    $query = "INSERT INTO tbl_klasifikasi (kode, nama, uraian, id_user) 
-              VALUES ('$kode', '$nama', '$uraian', '$id_user')";
-
-    if (mysqli_query($koneksi, $query)) {
+    if ($stmt->execute()) {
         header("Location: ../klasifikasi.php?info=simpan");
     } else {
-        echo "Error: " . mysqli_error($koneksi);
+        echo "Error: " . $stmt->error;
     }
 }
-?>

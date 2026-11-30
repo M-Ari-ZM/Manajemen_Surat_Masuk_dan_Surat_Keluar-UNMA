@@ -8,8 +8,8 @@ include_once '../../../config/koneksi.php';
 
 // indoDate() telah dimuat secara terpusat dari config/helpers.php
 
-$dari_tanggal = isset($_GET['dari_tanggal']) ? $_GET['dari_tanggal'] : '';
-$sampai_tanggal = isset($_GET['sampai_tanggal']) ? $_GET['sampai_tanggal'] : '';
+$dari_tanggal = isset($_GET['dari_tanggal']) ? mysqli_real_escape_string($koneksi, $_GET['dari_tanggal']) : '';
+$sampai_tanggal = isset($_GET['sampai_tanggal']) ? mysqli_real_escape_string($koneksi, $_GET['sampai_tanggal']) : '';
 $search = isset($_GET['search']) ? $_GET['search'] : '';
 
 $queryString = "SELECT * FROM tbl_surat_masuk WHERE 1=1 ";

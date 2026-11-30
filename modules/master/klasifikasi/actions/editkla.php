@@ -1,18 +1,20 @@
 <?php
+require_once '../../../../config/helpers.php';
+requireRole([1, 2]);
 include_once '../../../../config/koneksi.php';
 
-if (isset($_POST['id_klasifikasi'])) {
-    $id_klasifikasi = $_POST['id_klasifikasi'];
-    $kode = $_POST['kode'];
-    $nama = $_POST['nama'];
-    $uraian = $_POST['uraian'];
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['id_klasifikasi'])) {
+    $id_klasifikasi = intval($_POST['id_klasifikasi']);
+    $kode           = trim($_POST['kode'] ?? '');
+    $nama           = trim($_POST['nama'] ?? '');
+    $uraian         = trim($_POST['uraian'] ?? '');
 
-    $query = "UPDATE tbl_klasifikasi SET kode = '$kode', nama = '$nama', uraian = '$uraian' WHERE id_klasifikasi = '$id_klasifikasi'";
+    $stmt = $koneksi->prepare("UPDATE tbl_klasifikasi SET kode = ?, nama = ?, uraian = ? WHERE id_klasifikasi = ?");
+    $stmt->bind_param("sssi", $kode, $nama, $uraian, $id_klasifikasi);
 
-    if (mysqli_query($koneksi, $query)) {
+    if ($stmt->execute()) {
         header("Location: ../klasifikasi.php?info=update");
     } else {
-        echo "Error: " . mysqli_error($koneksi);
+        echo "Error: " . $stmt->error;
     }
 }
-?>

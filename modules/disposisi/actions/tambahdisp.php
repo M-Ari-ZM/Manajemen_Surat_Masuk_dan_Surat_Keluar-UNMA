@@ -1,19 +1,19 @@
 <?php
-session_start();
+require_once '../../../config/helpers.php';
+requireLogin();
 include_once '../../../config/koneksi.php';
 
-if (isset($_POST['tujuan'])) {
-    //kode prepared statement yang baru
-    $tujuan = $_POST['tujuan'];
-    $isi_disposisi = $_POST['isi_disposisi'];
-    $batas_waktu = $_POST['batas_waktu'];
-    $catatan = $_POST['catatan'];
-    $sifat = $_POST['sifat'];
-    $id_surat = $_POST['id_surat'];
-    $id_user = $_SESSION['id_user']; 
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['tujuan'])) {
+    $tujuan        = trim($_POST['tujuan']);
+    $isi_disposisi = trim($_POST['isi_disposisi'] ?? '');
+    $batas_waktu   = $_POST['batas_waktu'] ?? '';
+    $catatan       = trim($_POST['catatan'] ?? '');
+    $sifat         = trim($_POST['sifat'] ?? '');
+    $id_surat      = intval($_POST['id_surat'] ?? 0);
+    $id_user       = (int)$_SESSION['id_user'];
 
     $stmt = $koneksi->prepare("INSERT INTO tbl_disposisi (tujuan, isi_disposisi, batas_waktu, catatan, sifat, id_surat, id_user) VALUES (?, ?, ?, ?, ?, ?, ?)");
-    $stmt->bind_param("sssssis", $tujuan, $isi_disposisi, $batas_waktu, $catatan, $sifat, $id_surat, $id_user);
+    $stmt->bind_param("sssssii", $tujuan, $isi_disposisi, $batas_waktu, $catatan, $sifat, $id_surat, $id_user);
 
     if ($stmt->execute()) {
         header("Location: ../disposisi.php?info=simpan");
@@ -22,4 +22,3 @@ if (isset($_POST['tujuan'])) {
         echo "Error: " . $stmt->error;
     }
 }
-?>

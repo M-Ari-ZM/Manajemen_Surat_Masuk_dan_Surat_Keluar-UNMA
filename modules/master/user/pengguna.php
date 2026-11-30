@@ -22,7 +22,7 @@ include '../../../layouts/sidebar.php';
 
   <form method="GET" action="" class="form-inline d-flex justify-content-end mt-3 mb-1 position-relative" style="margin-right: 65px;">
     <div class="input-group input-group-sm">
-      <input type="text" id="search" class="form-control" name="search" placeholder="Cari user dan nip..." autocomplete="off" value="<?= isset($_GET['search']) ? $_GET['search'] : '' ?>">
+      <input type="text" id="search" class="form-control" name="search" placeholder="Cari user dan nip..." autocomplete="off" value="<?= isset($_GET['search']) ? e($_GET['search']) : '' ?>">
       <div class="input-group-append">
         <button class="btn btn-primary" type="submit"><i class="fas fa-search"></i></button>
       </div>
@@ -83,7 +83,7 @@ include '../../../layouts/sidebar.php';
                 <tbody>
                   <?php
                   $no = 1;
-                  $search = isset($_GET['search']) ? $_GET['search'] : '';
+                  $search = isset($_GET['search']) ? mysqli_real_escape_string($koneksi, $_GET['search']) : '';
                   $query = $search != ''
                     ? mysqli_query($koneksi, "SELECT * FROM tbl_user WHERE username LIKE '%$search%' OR nip LIKE '%$search%'")
                     : mysqli_query($koneksi, "SELECT * FROM tbl_user");

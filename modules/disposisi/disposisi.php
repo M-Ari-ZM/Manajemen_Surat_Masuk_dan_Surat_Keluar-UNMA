@@ -23,7 +23,7 @@ include_once '../../config/koneksi.php';
     <!-- Main content -->
     <form method="GET" action="" class="form-inline d-flex justify-content-end mt-3 mb-1 position-relative" style="margin-right: 65px;">
       <div class="input-group input-group-sm">
-        <input type="text" id="search" class="form-control" name="search" placeholder="Cari No surat dan agenda..." autocomplete="off" value="<?= isset($_GET['search']) ? $_GET['search'] : '' ?>">
+        <input type="text" id="search" class="form-control" name="search" placeholder="Cari No surat dan agenda..." autocomplete="off" value="<?= isset($_GET['search']) ? e($_GET['search']) : '' ?>">
         <div class="input-group-append">
           <button class="btn btn-primary" type="submit"><i class="fas fa-search"></i></button>
         </div>
@@ -93,7 +93,7 @@ include_once '../../config/koneksi.php';
                       $searchSafe = mysqli_real_escape_string($koneksi, $search);
                       $query = mysqli_query($koneksi, "SELECT tbl_disposisi.* FROM tbl_disposisi LEFT JOIN tbl_surat_masuk ON tbl_disposisi.id_surat = tbl_surat_masuk.id_surat WHERE tbl_surat_masuk.no_surat LIKE '%$searchSafe%' OR tbl_surat_masuk.no_agenda LIKE '%$searchSafe%' OR tbl_disposisi.tujuan LIKE '%$searchSafe%' OR tbl_disposisi.isi_disposisi LIKE '%$searchSafe%'");
                     } else if (isset($_GET['id_surat'])) {
-                      $id_surat = $_GET['id_surat'];
+                      $id_surat = intval($_GET['id_surat']);
                       $query = mysqli_query($koneksi, "SELECT * FROM tbl_disposisi WHERE id_surat = '$id_surat'");
                     } else {
                       $query = mysqli_query($koneksi, "SELECT * FROM tbl_disposisi");

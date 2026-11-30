@@ -18,8 +18,8 @@ $dari_tanggal = '';
 $sampai_tanggal = '';
 
 if ($formSubmitted) {
-    $dari_tanggal = $_POST['dari_tanggal'];
-    $sampai_tanggal = $_POST['sampai_tanggal'];
+    $dari_tanggal = mysqli_real_escape_string($koneksi, $_POST['dari_tanggal']);
+    $sampai_tanggal = mysqli_real_escape_string($koneksi, $_POST['sampai_tanggal']);
 
     if ($dari_tanggal !== "" && $sampai_tanggal !== "") {
         $query = mysqli_query($koneksi, "SELECT * FROM tbl_surat_keluar WHERE tgl_catat BETWEEN '$dari_tanggal' AND '$sampai_tanggal' ORDER BY tgl_catat DESC");

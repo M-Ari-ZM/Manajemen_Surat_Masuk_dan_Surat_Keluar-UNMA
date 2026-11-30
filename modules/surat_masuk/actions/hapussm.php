@@ -1,12 +1,20 @@
 <?php
+require_once '../../../config/helpers.php';
+requireLogin();
 include_once '../../../config/koneksi.php';
 
-if (isset($_POST['id_surat'])) {
-    $id_surat = $_POST['id_surat'];
-
-    mysqli_query($koneksi, "DELETE FROM tbl_surat_masuk WHERE id_surat='$id_surat'") or die(mysqli_error($koneksi));
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['id_surat'])) {
+    $id_surat = intval($_POST['id_surat']);
+    if ((int)$_SESSION['admin'] === 1) {
+        $stmt = $koneksi->prepare("DELETE FROM tbl_surat_masuk WHERE id_surat = ?");
+        $stmt->bind_param("i", $id_surat);
+    } else {
+        $id_user = (int)$_SESSION['id_user'];
+        $stmt = $koneksi->prepare("DELETE FROM tbl_surat_masuk WHERE id_surat = ? AND id_user = ?");
+        $stmt->bind_param("ii", $id_surat, $id_user);
+    }
+    $stmt->execute() or die($stmt->error);
 }
 
 header("location:../jumlah_surat_masuk.php?info=hapus");
 exit;
-?>

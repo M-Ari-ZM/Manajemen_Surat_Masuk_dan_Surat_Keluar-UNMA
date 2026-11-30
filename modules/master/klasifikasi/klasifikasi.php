@@ -46,7 +46,7 @@ if ($page < 1) $page = 1;
 $offset = ($page - 1) * $itemsPerPage;
 
 // Query total data untuk paging
-$search = isset($_GET['search']) ? $_GET['search'] : '';
+$search = isset($_GET['search']) ? mysqli_real_escape_string($koneksi, $_GET['search']) : '';
 
 // Query total data dulu tanpa limit
 if ($search != '') {
@@ -88,7 +88,7 @@ include '../../../layouts/sidebar.php';
   <!-- Main content -->
   <form method="GET" action="" class="form-inline d-flex justify-content-end mt-3 mb-1 position-relative" style="margin-right: 65px;">
     <div class="input-group input-group-sm">
-      <input type="text" id="search" class="form-control" name="search" placeholder="Cari Kode surat dan Nama..." autocomplete="off" value="<?= isset($_GET['search']) ? $_GET['search'] : '' ?>">
+      <input type="text" id="search" class="form-control" name="search" placeholder="Cari Kode surat dan Nama..." autocomplete="off" value="<?= isset($_GET['search']) ? e($_GET['search']) : '' ?>">
       <div class="input-group-append">
         <button class="btn btn-primary" type="submit"><i class="fas fa-search"></i></button>
       </div>
