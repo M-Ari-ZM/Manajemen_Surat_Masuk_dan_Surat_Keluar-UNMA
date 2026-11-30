@@ -1,5 +1,17 @@
 <body class="hold-transition sidebar-mini layout-fixed">
+<?php
+// Deteksi path file yang sedang dibuka
+$current_page = basename($_SERVER['PHP_SELF']);
+$current_uri  = $_SERVER['REQUEST_URI'];
 
+// Cek kelompok menu aktif
+$is_transaksi = in_array($current_page, ['jumlah_surat_masuk.php', 'jumlah_surat_keluar.php', 'detail.php', 'degsk.php']);
+$is_agenda    = in_array($current_page, ['agendasm.php', 'agendask.php']);
+$is_galeri    = in_array($current_page, ['galerism.php', 'galerisk.php']);
+$is_setting   = in_array($current_page, ['instansi.php', 'pengguna.php', 'backup.php', 'restore.php']);
+$is_beranda   = ($current_page == 'index.php');
+$is_referensi = ($current_page == 'klasifikasi.php');
+?>
 
   <!-- Main Sidebar Container -->
   <aside class="main-sidebar sidebar-dark-primary elevation-4">
@@ -28,7 +40,7 @@
     <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
 
       <li class="nav-item">
-        <a href="<?= $base_url ?>index.php" class="nav-link">
+        <a href="<?= $base_url ?>index.php" class="nav-link <?= $is_beranda ? 'active' : '' ?>">
           <i class="nav-icon fas fa-th"></i>
           <p>
             Beranda
@@ -36,8 +48,8 @@
         </a>
       </li>
 
-      <li class="nav-item has-treeview active">
-        <a href="#" class="nav-link">
+      <li class="nav-item has-treeview <?= $is_transaksi ? 'menu-open' : '' ?>">
+        <a href="#" class="nav-link <?= $is_transaksi ? 'active' : '' ?>">
           <i class="nav-icon fas fa-copy"></i>
           <p>
             Transaksi Surat
@@ -46,13 +58,13 @@
         </a>
         <ul class="nav nav-treeview">
           <li class="nav-item">
-            <a href="<?= $base_url ?>modules/surat_masuk/jumlah_surat_masuk.php" class="nav-link">
+            <a href="<?= $base_url ?>modules/surat_masuk/jumlah_surat_masuk.php" class="nav-link <?= ($current_page == 'jumlah_surat_masuk.php' || $current_page == 'detail.php') ? 'active' : '' ?>">
               <i class="far fa-circle nav-icon"></i>
               <p>Surat Masuk</p>
             </a>
           </li>
           <li class="nav-item">
-            <a href="<?= $base_url ?>modules/surat_keluar/jumlah_surat_keluar.php" class="nav-link">
+            <a href="<?= $base_url ?>modules/surat_keluar/jumlah_surat_keluar.php" class="nav-link <?= ($current_page == 'jumlah_surat_keluar.php' || $current_page == 'degsk.php') ? 'active' : '' ?>">
               <i class="far fa-circle nav-icon"></i>
               <p>Surat Keluar</p>
             </a>
@@ -60,8 +72,8 @@
         </ul>
       </li>
 
-      <li class="nav-item has-treeview">
-        <a href="#" class="nav-link">
+      <li class="nav-item has-treeview <?= $is_agenda ? 'menu-open' : '' ?>">
+        <a href="#" class="nav-link <?= $is_agenda ? 'active' : '' ?>">
           <i class="nav-icon fas fa-chart-pie"></i>
           <p>
            Buku Agenda
@@ -70,13 +82,13 @@
         </a>
         <ul class="nav nav-treeview">
           <li class="nav-item">
-            <a href="<?= $base_url ?>modules/surat_masuk/agendasm.php" class="nav-link">
+            <a href="<?= $base_url ?>modules/surat_masuk/agendasm.php" class="nav-link <?= ($current_page == 'agendasm.php') ? 'active' : '' ?>">
               <i class="far fa-circle nav-icon"></i>
               <p>Agenda Masuk</p>
             </a>
           </li>
           <li class="nav-item">
-            <a href="<?= $base_url ?>modules/surat_keluar/agendask.php" class="nav-link">
+            <a href="<?= $base_url ?>modules/surat_keluar/agendask.php" class="nav-link <?= ($current_page == 'agendask.php') ? 'active' : '' ?>">
               <i class="far fa-circle nav-icon"></i>
               <p>Agenda Keluar</p>
             </a>
@@ -84,8 +96,8 @@
         </ul>
       </li>
 
-       <li class="nav-item has-treeview">
-        <a href="#" class="nav-link">
+       <li class="nav-item has-treeview <?= $is_galeri ? 'menu-open' : '' ?>">
+        <a href="#" class="nav-link <?= $is_galeri ? 'active' : '' ?>">
           <i class="nav-icon far fa-image"></i>
           <p>
             Galeri
@@ -94,13 +106,13 @@
         </a>
         <ul class="nav nav-treeview">
           <li class="nav-item">
-            <a href="<?= $base_url ?>modules/surat_masuk/galerism.php" class="nav-link">
+            <a href="<?= $base_url ?>modules/surat_masuk/galerism.php" class="nav-link <?= ($current_page == 'galerism.php') ? 'active' : '' ?>">
               <i class="far fa-circle nav-icon"></i>
               <p>Galeri Masuk</p>
             </a>
           </li>
           <li class="nav-item">
-            <a href="<?= $base_url ?>modules/surat_keluar/galerisk.php" class="nav-link">
+            <a href="<?= $base_url ?>modules/surat_keluar/galerisk.php" class="nav-link <?= ($current_page == 'galerisk.php') ? 'active' : '' ?>">
               <i class="far fa-circle nav-icon"></i>
               <p>Galeri Keluar</p>
             </a>
@@ -110,7 +122,7 @@
 
        <?php if ($_SESSION['id_user'] == 1 || $_SESSION['admin'] == 2): ?>
        <li class="nav-item has-treeview">
-      <a href="<?= $base_url ?>modules/master/klasifikasi/klasifikasi.php" class="nav-link">
+      <a href="<?= $base_url ?>modules/master/klasifikasi/klasifikasi.php" class="nav-link <?= $is_referensi ? 'active' : '' ?>">
         <i class="nav-icon fas fa-tree"></i>
         <p>Referensi</p>
       </a>
@@ -118,8 +130,8 @@
      <?php endif; ?>
 
     <?php if ($_SESSION['id_user'] == 1 || $_SESSION['admin'] == 2): ?>
-      <li class="nav-item has-treeview">
-        <a href="#" class="nav-link">
+      <li class="nav-item has-treeview <?= $is_setting ? 'menu-open' : '' ?>">
+        <a href="#" class="nav-link <?= $is_setting ? 'active' : '' ?>">
           <i class="nav-icon fas fa-cog"></i>
           <p>
            Pengaturan
@@ -129,27 +141,27 @@
         <ul class="nav nav-treeview">
           <?php if ($_SESSION['id_user'] == 1): ?>
           <li class="nav-item">
-            <a href="<?= $base_url ?>modules/master/instansi/instansi.php" class="nav-link">
+            <a href="<?= $base_url ?>modules/master/instansi/instansi.php" class="nav-link <?= ($current_page == 'instansi.php') ? 'active' : '' ?>">
               <i class="far fa-circle nav-icon"></i>
               <p>Instansi</p>
             </a>
           </li>
            <?php endif; ?>
           <li class="nav-item">
-            <a href="<?= $base_url ?>modules/master/user/pengguna.php" class="nav-link">
+            <a href="<?= $base_url ?>modules/master/user/pengguna.php" class="nav-link <?= ($current_page == 'pengguna.php') ? 'active' : '' ?>">
               <i class="far fa-circle nav-icon"></i>
               <p>User</p>
             </a>
           </li>
           <?php if ($_SESSION['admin'] == 1): ?>
           <li class="nav-item">
-            <a href="<?= $base_url ?>modules/maintenance/backup.php" class="nav-link">
+            <a href="<?= $base_url ?>modules/maintenance/backup.php" class="nav-link <?= ($current_page == 'backup.php') ? 'active' : '' ?>">
               <i class="far fa-circle nav-icon"></i>
               <p>Backup Database</p>
             </a>
           </li>
           <li class="nav-item">
-            <a href="<?= $base_url ?>modules/maintenance/restore.php" class="nav-link">
+            <a href="<?= $base_url ?>modules/maintenance/restore.php" class="nav-link <?= ($current_page == 'restore.php') ? 'active' : '' ?>">
               <i class="far fa-circle nav-icon"></i>
               <p>Restore Database</p>
             </a>
